@@ -6,6 +6,8 @@
 
 > Route a radio signal across a grid before it fades to nothing.
 
+**[Play it →](https://walker-jones.eu/dev/squelch/)** · best on a phone, held sideways
+
 Squelch is a puzzle game about spending power. A transmitter fires a signal
 across a grid and every tile it crosses costs it strength. You lay out
 reflectors, amplifiers, splitters and filters to steer that signal into a
@@ -150,8 +152,10 @@ and a service worker, so it installs and runs offline.
 
 ## Run it
 
-It is a static site with no dependencies. Open `index.html`, or serve the
-folder from anywhere:
+There is a live copy at **[walker-jones.eu/dev/squelch](https://walker-jones.eu/dev/squelch/)**.
+
+Otherwise it is a static site with no dependencies. Open `index.html`, or
+serve the folder from anywhere:
 
 ```
 npx serve .
