@@ -1,0 +1,5 @@
+node_modules/
+tools/artifacts/
+.DS_Store
+Thumbs.db
+*.log

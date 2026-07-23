@@ -1,0 +1,412 @@
+{
+ "1": {
+  "freq": null,
+  "parts": []
+ },
+ "2": {
+  "freq": null,
+  "parts": [
+   [
+    7,
+    1,
+    "reflector",
+    "SW"
+   ]
+  ]
+ },
+ "3": {
+  "freq": null,
+  "parts": [
+   [
+    4,
+    2,
+    "reflector",
+    "SW"
+   ],
+   [
+    4,
+    4,
+    "reflector",
+    "NE"
+   ],
+   [
+    10,
+    4,
+    "reflector",
+    "WN"
+   ]
+  ]
+ },
+ "4": {
+  "freq": null,
+  "parts": [
+   [
+    4,
+    0,
+    "reflector",
+    "SW"
+   ],
+   [
+    4,
+    4,
+    "reflector",
+    "NE"
+   ],
+   [
+    5,
+    4,
+    "amplifier",
+    "E"
+   ],
+   [
+    8,
+    4,
+    "amplifier",
+    "E"
+   ]
+  ]
+ },
+ "5": {
+  "freq": null,
+  "parts": [
+   [
+    9,
+    4,
+    "reflector",
+    "WN"
+   ],
+   [
+    9,
+    0,
+    "reflector",
+    "ES"
+   ]
+  ]
+ },
+ "6": {
+  "freq": null,
+  "parts": [
+   [
+    3,
+    0,
+    "reflector",
+    "SW"
+   ],
+   [
+    3,
+    3,
+    "reflector",
+    "NE"
+   ],
+   [
+    7,
+    3,
+    "reflector",
+    "WN"
+   ],
+   [
+    7,
+    2,
+    "reflector",
+    "ES"
+   ],
+   [
+    12,
+    2,
+    "reflector",
+    "SW"
+   ],
+   [
+    12,
+    3,
+    "amplifier",
+    "S"
+   ]
+  ]
+ },
+ "7": {
+  "freq": null,
+  "parts": [
+   [
+    2,
+    2,
+    "reflector",
+    "WN"
+   ],
+   [
+    2,
+    0,
+    "reflector",
+    "ES"
+   ],
+   [
+    12,
+    0,
+    "reflector",
+    "SW"
+   ]
+  ]
+ },
+ "8": {
+  "freq": null,
+  "parts": [
+   [
+    3,
+    3,
+    "reflector",
+    "WN"
+   ],
+   [
+    3,
+    0,
+    "reflector",
+    "ES"
+   ],
+   [
+    12,
+    0,
+    "reflector",
+    "SW"
+   ],
+   [
+    12,
+    2,
+    "amplifier",
+    "S"
+   ]
+  ]
+ },
+ "9": {
+  "freq": null,
+  "parts": [
+   [
+    4,
+    0,
+    "reflector",
+    "SW"
+   ],
+   [
+    4,
+    3,
+    "reflector",
+    "NE"
+   ],
+   [
+    10,
+    3,
+    "amplifier",
+    "E"
+   ],
+   [
+    12,
+    3,
+    "reflector",
+    "SW"
+   ]
+  ]
+ },
+ "10": {
+  "freq": 435,
+  "parts": [
+   [
+    4,
+    2,
+    "reflector",
+    "SW"
+   ],
+   [
+    4,
+    3,
+    "reflector",
+    "NE"
+   ],
+   [
+    6,
+    3,
+    "reflector",
+    "WN"
+   ],
+   [
+    6,
+    0,
+    "reflector",
+    "ES"
+   ],
+   [
+    11,
+    0,
+    "reflector",
+    "SW"
+   ]
+  ]
+ },
+ "11": {
+  "freq": 145,
+  "parts": [
+   [
+    3,
+    2,
+    "reflector",
+    "WN"
+   ],
+   [
+    3,
+    1,
+    "reflector",
+    "ES"
+   ],
+   [
+    7,
+    1,
+    "reflector",
+    "SW"
+   ],
+   [
+    7,
+    2,
+    "reflector",
+    "NE"
+   ]
+  ]
+ },
+ "12": {
+  "freq": 145,
+  "parts": [
+   [
+    6,
+    1,
+    "reflector",
+    "SW"
+   ],
+   [
+    6,
+    4,
+    "reflector",
+    "NE"
+   ],
+   [
+    7,
+    4,
+    "mixer",
+    "up"
+   ]
+  ]
+ },
+ "13": {
+  "freq": null,
+  "parts": [
+   [
+    11,
+    2,
+    "splitter",
+    "E"
+   ],
+   [
+    11,
+    0,
+    "reflector",
+    "ES"
+   ],
+   [
+    11,
+    3,
+    "amplifier",
+    "S"
+   ],
+   [
+    11,
+    5,
+    "reflector",
+    "NE"
+   ]
+  ]
+ },
+ "14": {
+  "freq": null,
+  "parts": [
+   [
+    6,
+    2,
+    "coupler",
+    "E"
+   ],
+   [
+    8,
+    2,
+    "reflector",
+    "SW"
+   ],
+   [
+    8,
+    3,
+    "reflector",
+    "NE"
+   ],
+   [
+    11,
+    3,
+    "reflector",
+    "WN"
+   ],
+   [
+    11,
+    2,
+    "reflector",
+    "ES"
+   ]
+  ]
+ },
+ "15": {
+  "freq": 435,
+  "parts": [
+   [
+    4,
+    2,
+    "splitter",
+    "E"
+   ],
+   [
+    4,
+    1,
+    "reflector",
+    "ES"
+   ],
+   [
+    8,
+    1,
+    "reflector",
+    "SW"
+   ],
+   [
+    4,
+    4,
+    "reflector",
+    "NE"
+   ],
+   [
+    5,
+    4,
+    "amplifier",
+    "E"
+   ],
+   [
+    8,
+    4,
+    "reflector",
+    "WN"
+   ],
+   [
+    8,
+    2,
+    "combiner",
+    "E"
+   ],
+   [
+    10,
+    2,
+    "coupler",
+    "E"
+   ]
+  ]
+ }
+}

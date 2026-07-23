@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="Route an RF signal from transmitter to receiver before it decays.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Squelch">
+<title>Squelch</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Blocks the game whenever a phone-sized viewport is held in portrait -->
+<div id="rotate-gate" aria-hidden="true">
+  <div class="rotate-inner">
+    <svg viewBox="0 0 120 120" class="rotate-icon" aria-hidden="true">
+      <rect x="26" y="14" width="46" height="92" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+      <line x1="26" y1="28" x2="72" y2="28" stroke="currentColor" stroke-width="3"/>
+      <line x1="26" y1="92" x2="72" y2="92" stroke="currentColor" stroke-width="3"/>
+      <path d="M86 44a34 34 0 0 1 0 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M77 37l13 5-3 12z" fill="currentColor"/>
+    </svg>
+    <h1>Rotate your device</h1>
+    <p>Squelch is played in landscape.</p>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ── Puzzle screen ─────────────────────────────────────────────────── -->
+  <header id="info-strip" class="collapsed">
+    <button id="info-toggle" type="button" aria-expanded="false" aria-controls="info-body">
+      <span class="chev" aria-hidden="true">▸</span>
+      <span id="info-title">Level 1</span>
+      <span class="spacer"></span>
+      <span id="info-decay-chip" class="chip">−7/tile</span>
+      <span id="info-stars" class="stars" aria-label="stars earned">☆☆☆</span>
+    </button>
+    <div id="info-body">
+      <dl class="info-grid">
+        <div><dt>Power budget</dt><dd id="info-budget">—</dd></div>
+        <div><dt>Decay</dt><dd id="info-decay">—</dd></div>
+        <div><dt>Par</dt><dd id="info-par">—</dd></div>
+        <div><dt>Frequency</dt><dd id="info-freq">—</dd></div>
+        <div><dt>Used</dt><dd id="info-used">—</dd></div>
+      </dl>
+      <p id="info-hint" class="hint"></p>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="grid-wrap">
+      <canvas id="grid" role="img" aria-label="Signal grid"></canvas>
+
+      <!-- Inline menu for a placed component -->
+      <div id="tile-menu" hidden role="menu" aria-label="Component actions">
+        <button type="button" class="menu-btn" data-menu="rotate" role="menuitem" aria-label="Rotate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7.5 6 12 10V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+        </button>
+        <button type="button" class="menu-btn danger" data-menu="remove" role="menuitem" aria-label="Remove">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+      </div>
+
+      <div id="tooltip" hidden role="status"></div>
+      <div id="toast" hidden role="status"></div>
+    </div>
+
+    <nav id="tray" aria-label="Component tray"></nav>
+  </main>
+
+  <footer id="controls">
+    <button type="button" class="ctl" id="btn-levels">Levels</button>
+    <button type="button" class="ctl" id="btn-rotate" disabled>
+      <svg viewBox="0 0 24 24" class="ctl-ico" aria-hidden="true"><path d="M12 5V2L7.5 6 12 10V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      <span>Rotate</span>
+    </button>
+    <!-- Power meter: bar drains as the signal travels, with the per-tile cost
+         and remaining range spelled out underneath. -->
+    <div class="meter" id="meter" role="status" aria-label="Signal strength">
+      <div class="meter-track"><span class="meter-fill good" id="meter-fill"></span></div>
+      <div class="meter-text">
+        <span class="m-strength"><span id="readout-strength">100</span><span class="unit">dBu</span></span>
+        <span class="m-sep" aria-hidden="true">·</span>
+        <span class="m-decay" id="readout-decay">−6/tile</span>
+        <span class="m-sep" aria-hidden="true">·</span>
+        <span class="m-range" id="readout-range">16 tiles left</span>
+      </div>
+    </div>
+    <button type="button" class="ctl freq" id="btn-freq" hidden>
+      <span id="freq-value">—</span><span class="unit">MHz</span>
+    </button>
+    <button type="button" class="ctl icon-only" id="btn-sound" aria-pressed="true" aria-label="Sound on, tap to mute">
+      <svg viewBox="0 0 24 24" class="ctl-ico" id="icon-sound-on" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2v2a8 8 0 0 1 0 16v2a10 10 0 0 0 0-20z"/></svg>
+      <svg viewBox="0 0 24 24" class="ctl-ico" id="icon-sound-off" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm17.3-1.3-1.4-1.4L17 9.2l-2.9-2.9-1.4 1.4L15.6 10.6 12.7 13.5l1.4 1.4L17 12l2.9 2.9 1.4-1.4L18.4 10.6z"/></svg>
+    </button>
+    <button type="button" class="ctl" id="btn-reset">Reset</button>
+    <button type="button" class="ctl primary" id="btn-run">Run</button>
+  </footer>
+
+  <!-- ── Level select ──────────────────────────────────────────────────── -->
+  <section id="screen-levels" hidden aria-label="Level select">
+    <header class="ls-head">
+      <h1>Squelch</h1>
+      <span class="ls-total" id="ls-total"></span>
+      <button type="button" class="ctl" id="btn-close-levels">Close</button>
+    </header>
+    <div id="level-grid"></div>
+  </section>
+
+  <!-- ── Result overlay ────────────────────────────────────────────────── -->
+  <div id="overlay-result" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-card">
+      <h2 id="result-title">Linked</h2>
+      <div id="result-stars" class="stars-big" aria-live="polite"></div>
+      <p id="result-msg"></p>
+      <div class="result-actions">
+        <button type="button" class="ctl" id="btn-result-levels">Levels</button>
+        <button type="button" class="ctl" id="btn-result-retry">Adjust</button>
+        <button type="button" class="ctl primary" id="btn-result-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
