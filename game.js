@@ -467,6 +467,7 @@ function simulate() {
         } else if (piece.type === 'amplifier') {
           if (dir !== or) { fails.push({ code: 'amp', x: nx, y: ny }); break; }
           s += COMPONENTS.amplifier.gain;
+          tileStrength.set(k, s);      // report what LEFT, as mixer/combiner do
           segments[segments.length - 1].boost = true;
 
         } else if (piece.type === 'splitter') {
